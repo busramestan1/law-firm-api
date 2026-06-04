@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HukukSitesi.API", "HukukSitesi.API\HukukSitesi.API.csproj", "{771784DE-B698-425E-8E18-CB56ECF112AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HukukSitesi.Web", "HukukSitesi.Web\HukukSitesi.Web.csproj", "{3C609910-3CEC-4D07-9174-88C982194274}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{771784DE-B698-425E-8E18-CB56ECF112AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{771784DE-B698-425E-8E18-CB56ECF112AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{771784DE-B698-425E-8E18-CB56ECF112AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{771784DE-B698-425E-8E18-CB56ECF112AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C609910-3CEC-4D07-9174-88C982194274}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C609910-3CEC-4D07-9174-88C982194274}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C609910-3CEC-4D07-9174-88C982194274}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C609910-3CEC-4D07-9174-88C982194274}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2B50C471-D04B-41B8-91F3-6DF57B4CE21B}
+	EndGlobalSection
+EndGlobal

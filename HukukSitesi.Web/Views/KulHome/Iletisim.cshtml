@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "İletişim";
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<section class="page-banner" style=" padding: 120px 0 60px 0; text-align: center; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+        <span class="eyebrow" style="justify-content: center; display: flex;">Bize Ulaşın</span>
+        <h1 class="gs-slide-up" style="font-size: 4rem; font-weight: 900; color: #fff;">İletişim</h1>
+    </div>
+</section>
+
+@if (TempData["Basari"] != null)
+{
+    <div id="success-alert" style="position: fixed; top: 100px; right: 20px; z-index: 9999; background-color: #10b981; color: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: opacity 0.5s;">
+        <i class="fa fa-check-circle mr-2"></i> @TempData["Basari"]
+    </div>
+    <script>setTimeout(() => { document.getElementById('success-alert').style.opacity = '0'; setTimeout(() => document.getElementById('success-alert').remove(), 500); }, 5000);</script>
+}
+@if (TempData["Hata"] != null)
+{
+    <div id="error-alert" style="position: fixed; top: 100px; right: 20px; z-index: 9999; background-color: #ef4444; color: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: opacity 0.5s;">
+        <i class="fa fa-exclamation-triangle mr-2"></i> @TempData["Hata"]
+    </div>
+    <script>setTimeout(() => { document.getElementById('error-alert').style.opacity = '0'; setTimeout(() => document.getElementById('error-alert').remove(), 500); }, 5000);</script>
+}
+
+<article class="modern-section py-5">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-4 mb-5 mb-lg-0 pr-lg-5">
+                <h3 class="font-weight-bold mb-4 gs-slide-up" style="color: var(--text-main);">Merkez Ofis</h3>
+                <p class="mb-5 gs-slide-up" style="color: var(--text-muted); line-height: 1.8;">Hukuki süreçlerinizle ilgili detaylı bilgi almak, randevu oluşturmak veya danışmanlık hizmetlerimizden faydalanmak için bizimle iletişime geçebilirsiniz.</p>
+
+                <div class="d-flex mb-4 gs-slide-up" style="background-color: var(--bg-card); padding: 25px; border-radius: 12px; border-left: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
+                    <div class="mr-4" style="font-size: 2rem; color: var(--accent);">
+                        <i class="fa fa-map-marker"></i>
+                    </div>
+                    <div>
+                        <h5 class="font-weight-bold" style="color: var(--text-main);">Adres</h5>
+                        <p class="mb-0" style="color: var(--text-muted);">Adalet Mah. Hukuk Cad.<br>No: 12/4 Plaza, İstanbul</p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4 gs-slide-up" style="background-color: var(--bg-card); padding: 25px; border-radius: 12px; border-left: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
+                    <div class="mr-4" style="font-size: 2rem; color: var(--accent);">
+                        <i class="fa fa-phone"></i>
+                    </div>
+                    <div>
+                        <h5 class="font-weight-bold" style="color: var(--text-main);">Telefon</h5>
+                        <p class="mb-0" style="color: var(--text-muted);">+90 (212) 555 00 00<br>+90 (532) 555 00 00</p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4 gs-slide-up" style="background-color: var(--bg-card); padding: 25px; border-radius: 12px; border-left: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
+                    <div class="mr-4" style="font-size: 2rem; color: var(--accent);"><i class="fa fa-envelope"></i></div>
+                    <div>
+                        <h5 class="font-weight-bold" style="color: var(--text-main);">E-Posta</h5>
+                        <p class="mb-0" style="color: var(--text-muted);">info@hukuksistemi.com<br>destek@hukuksistemi.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 gs-slide-up">
+                <div class="card p-5 border-0 shadow-lg" style="background-color: var(--bg-card); border-radius: 15px;">
+                    <h3 class="font-weight-bold mb-4 text-center" style="color: var(--text-main);">Mesaj Gönderin</h3>
+
+                    <form action="/KulHome/IletisimGonder" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="font-weight-bold mb-2" style="color: var(--text-muted); font-size: 0.9rem;">Adınız Soyadınız</label>
+                                <input type="text" name="adSoyad" class="form-control px-4 py-3" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="font-weight-bold mb-2" style="color: var(--text-muted); font-size: 0.9rem;">E-Posta Adresiniz</label>
+                                <input type="email" name="email" class="form-control px-4 py-3" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="font-weight-bold mb-2" style="color: var(--text-muted); font-size: 0.9rem;">Telefon Numaranız</label>
+                                <input type="tel" name="telefon" class="form-control px-4 py-3" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;">
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="font-weight-bold mb-2" style="color: var(--text-muted); font-size: 0.9rem;">Konu Başlığı</label>
+                                <input type="text" name="konu" class="form-control px-4 py-3" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="font-weight-bold mb-2" style="color: var(--text-muted); font-size: 0.9rem;">Mesajınız</label>
+                            <textarea name="mesaj" class="form-control px-4 py-3" rows="5" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; resize: none;" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn w-100 py-3 font-weight-bold transition-transform hover:scale-105" style="background-color: var(--accent); color: #000; border-radius: 8px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(241, 179, 23, 0.2);">
+                            Mesajı Gönder <i class="fa fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</article>
+
+<div class="container-fluid px-0 mt-2 gs-slide-up">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.6828552199047!2d28.976007515414876!3d41.03222237929858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7650656bd63%3A0x8ca058b28c20b6c3!2zVGFrc2ltIE1leWRhbsLE!5e0!3m2!1str!2str!4v1645000000000!5m2!1str!2str"
+            width="100%" height="450" style="border:0; filter: grayscale(20%); /* Temaya uyması için hafif siyah-beyaz yaptık */" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+<style>
+    input:-webkit-autofill, textarea:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px var(--bg-main) inset !important;
+        -webkit-text-fill-color: var(--text-main) !important;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.set(".gs-slide-up", { visibility: "visible" });
+        const slideUpElements = gsap.utils.toArray(".gs-slide-up");
+        slideUpElements.forEach(element => {
+            gsap.from(element, { y: 60, opacity: 0, duration: 0.6, ease: "back.out(1.2)", scrollTrigger: { trigger: element, start: "top 90%", toggleActions: "play none none none" }});
+        });
+    });
+</script>

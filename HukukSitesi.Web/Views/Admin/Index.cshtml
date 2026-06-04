@@ -1,0 +1,179 @@
+﻿@model HukukSitesi.Web.Models.DashboardViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6"><h1 class="m-0">Kontrol Paneli</h1></div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-2">
+                <div class="row text-center font-weight-bold">
+                    <div class="col-md-6 text-success border-right">
+                        <i class="fas fa-dollar-sign"></i> USD: @Model.Dolar ₺
+                    </div>
+                    <div class="col-md-6 text-primary">
+                        <i class="fas fa-euro-sign"></i> EUR: @Model.Euro ₺
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner"><h3>@Model.ToplamHizmet</h3><p>Hizmet Sayısı</p></div>
+                    <div class="icon"><i class="fas fa-balance-scale"></i></div>
+                    <a href="/Hizmet/Index" class="small-box-footer">Yönet <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-danger">
+                    <div class="inner"><h3>@Model.ToplamAvukat</h3><p>Avukat Sayısı</p></div>
+                    <div class="icon"><i class="fas fa-user-tie"></i></div>
+                    <a href="/Avukat/Index" class="small-box-footer">Yönet <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                    <div class="inner"><h3>@Model.OkunmamisMesaj</h3><p>Okunmamış Mesaj</p></div>
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <a href="/Iletisim/Index" class="small-box-footer">Git <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-success">
+                    <div class="inner"><h3>@Model.ToplamMakale</h3><p>Blog Yazıları</p></div>
+                    <div class="icon"><i class="fas fa-pen-nib"></i></div>
+                    <a href="/Makale/Index" class="small-box-footer">Yönet <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="card">
+                    <div class="card-header border-0">
+                        <h3 class="card-title"><i class="fas fa-edit mr-1"></i> Son Yayınlanan 5 Makale</h3>
+                    </div>
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-striped table-valign-middle">
+                            <thead>
+                                <tr>
+                                    <th>Başlık</th>
+                                    <th>Tarih</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.SonMakaleler != null)
+                                {
+                                    @foreach (var item in Model.SonMakaleler)
+                                    {
+                                        <tr>
+                                            <td>@item.Baslik</td>
+                                            <td class="text-muted"><i class="far fa-clock mr-1"></i> @item.YayinTarihi.ToString("dd.MM.yyyy")</td>
+                                            <td><a href="/Makale/Guncelle/@item.MakaleID" class="text-muted"><i class="fas fa-search"></i></a></td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="card bg-gradient-success collapsed-card">
+                    <div class="card-header border-0">
+                        <h3 class="card-title">
+                            <i class="far fa-calendar-alt"></i> Takvim
+                        </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-success btn-sm" data-card-widget="collapse">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0" style="display: none;">
+                        <div id="calendar" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    
+                    <div class="card card-primary card-outline">
+                        <div class="card-header border-0">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-line mr-1"></i> Haftalık Ziyaretçi Trafiği
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="position-relative mb-4">
+                                <canvas id="ziyaretciGrafigi" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+               
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        $(function () {
+            // 1. Takvimi aktif et
+            $('#calendar').datetimepicker({
+                format: 'L',
+                inline: true,
+                locale: 'tr'
+            });
+
+            // 2. Ziyaretçi Grafiğini Çiz (Dinamik ve Göze Hoş Gelen Tasarım)
+            var ctx = document.getElementById('ziyaretciGrafigi').getContext('2d');
+           var ziyaretciGrafigi = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    // C# Modelinden gelen verileri JavaScript dizisine çeviriyoruz
+                    labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.GrafikEtiketleri)),
+                    datasets: [{
+                        label: 'Tekil Ziyaretçi',
+                        data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.GrafikSayilari)),
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#007bff',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                // ... (options kısmı aynı kalacak)
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false } // Üstteki yazıyı gizler, daha temiz durur
+                    },
+                    scales: {
+                        y: { beginAtZero: true } // Y ekseni sıfırdan başlasın
+                    }
+                }
+            });
+        });
+    </script>
+}

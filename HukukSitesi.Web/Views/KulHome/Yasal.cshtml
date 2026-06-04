@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Yasal Bilgilendirme";
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+<div class="container py-5" style="margin-top: 100px; min-height: 60vh;">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="list-group" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <a href="/KulHome/Yasal?sayfa=kullanim-kosullari" class="list-group-item list-group-item-action @(ViewBag.AktifSayfa == "kullanim-kosullari" ? "active" : "")" style="@(ViewBag.AktifSayfa == "kullanim-kosullari" ? "background-color: var(--accent); border-color: var(--accent); color: #000;" : "background-color: var(--bg-card); color: var(--text-main);")">Kullanım Koşulları</a>
+                <a href="/KulHome/Yasal?sayfa=gizlilik-politikasi" class="list-group-item list-group-item-action @(ViewBag.AktifSayfa == "gizlilik-politikasi" ? "active" : "")" style="@(ViewBag.AktifSayfa == "gizlilik-politikasi" ? "background-color: var(--accent); border-color: var(--accent); color: #000;" : "background-color: var(--bg-card); color: var(--text-main);")">Gizlilik Politikası</a>
+                <a href="/KulHome/Yasal?sayfa=kvkk" class="list-group-item list-group-item-action @(ViewBag.AktifSayfa == "kvkk" ? "active" : "")" style="@(ViewBag.AktifSayfa == "kvkk" ? "background-color: var(--accent); border-color: var(--accent); color: #000;" : "background-color: var(--bg-card); color: var(--text-main);")">KVKK Aydınlatma Metni</a>
+                <a href="/KulHome/Yasal?sayfa=cerez-politikasi" class="list-group-item list-group-item-action @(ViewBag.AktifSayfa == "cerez-politikasi" ? "active" : "")" style="@(ViewBag.AktifSayfa == "cerez-politikasi" ? "background-color: var(--accent); border-color: var(--accent); color: #000;" : "background-color: var(--bg-card); color: var(--text-main);")">Çerez (Cookie) Politikası</a>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card p-4" style="background-color: var(--bg-card); border-color: var(--border-color); border-radius: 10px;">
+                @if (ViewBag.AktifSayfa == "kullanim-kosullari")
+                {
+                    <h2 class="theme-text mb-4">Kullanım Koşulları</h2>
+                    <p>Sitemizi kullanarak aşağıdaki şartları kabul etmiş sayılırsınız...</p>
+                }
+                else if (ViewBag.AktifSayfa == "gizlilik-politikasi")
+                {
+                    <h2 class="theme-text mb-4">Gizlilik Politikası</h2>
+                    <p>Müvekkil gizliliği bizim için en ön plandadır. Verileriniz...</p>
+                }
+                else if (ViewBag.AktifSayfa == "kvkk")
+                {
+                    <h2 class="theme-text mb-4">KVKK Aydınlatma Metni</h2>
+                    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında...</p>
+                }
+                else if (ViewBag.AktifSayfa == "cerez-politikasi")
+                {
+                    <h2 class="theme-text mb-4">Çerez (Cookie) Politikası</h2>
+                    <p>Deneyiminizi iyileştirmek için sitemizde çerezler kullanılmaktadır...</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

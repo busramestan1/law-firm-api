@@ -1,0 +1,50 @@
+﻿@model HukukSitesi.Web.Models.MakaleViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <h1 class="m-0">Yeni Makale Ekle</h1>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-primary">
+            <div class="card-header"><h3 class="card-title">Makale Detayları</h3></div>
+
+            <form action="/Makale/Ekle" method="post" enctype="multipart/form-data">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Başlık</label>
+                        <input type="text" class="form-control" name="Baslik" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Özet (Kısa Açıklama)</label>
+                        <textarea class="form-control" name="Ozet" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>İçerik (Makale Metni)</label>
+                        <textarea class="form-control" name="Icerik" rows="10" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kapak Fotoğrafı</label>
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" name="ResimDosyasi" id="customFile">
+                            <label class="custom-file-label" for="customFile">Dosya Seç</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">Yayınla</button>
+                    <a href="/Makale/Index" class="btn btn-default float-right">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

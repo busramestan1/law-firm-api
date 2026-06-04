@@ -1,0 +1,355 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap / Kayıt Ol";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+
+    // 81 İL LİSTESİ
+    string[] sehirler = { "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak" };
+}
+
+<style>
+    /* CAM KART STİLİ */
+    .glass-card {
+        background: rgba(30, 41, 59, 0.75); /* Biraz daha koyu yaptık okunaklılık için */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* INPUT STİLLERİ */
+    .glass-input {
+        background: rgba(15, 23, 42, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        color: #ffffff !important;
+        transition: all 0.3s ease;
+    }
+
+        .glass-input:focus {
+            border-color: #f1b317 !important;
+            box-shadow: 0 0 10px rgba(241, 179, 23, 0.15) !important;
+            background: rgba(15, 23, 42, 0.8) !important;
+        }
+
+        .glass-input::placeholder {
+            color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+    /* SELECT OK İŞARETİ */
+    select.glass-input {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 1rem top 50% !important;
+        background-size: 0.65rem auto !important;
+    }
+
+    /* SCROLL BAR (KAYDIRMA ÇUBUĞU) */
+    .custom-scroll {
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(241, 179, 23, 0.4);
+            border-radius: 10px;
+        }
+
+            .custom-scroll::-webkit-scrollbar-thumb:hover {
+                background: rgba(241, 179, 23, 0.8);
+            }
+
+    /* --- YENİLENMİŞ PROFİL RESMİ STİLİ --- */
+    .profile-upload-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .profile-upload {
+        position: relative;
+        width: 130px; /* Boyutu büyüttük */
+        height: 130px; /* Boyutu büyüttük */
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px dashed rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.4s ease;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .profile-upload:hover {
+            border-color: #f1b317;
+            background: rgba(241, 179, 23, 0.1);
+            box-shadow: 0 0 20px rgba(241, 179, 23, 0.3); /* Parlama efekti */
+            transform: scale(1.02);
+        }
+
+        .profile-upload img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+    .upload-placeholder {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        pointer-events: none;
+        transition: all 0.3s;
+    }
+
+        .upload-placeholder i {
+            font-size: 2.2rem; /* İkon büyüdü */
+            margin-bottom: 8px;
+            display: block;
+            color: #f1b317; /* İkon rengi sarı */
+        }
+
+        .upload-placeholder span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+    .profile-upload:hover .upload-placeholder {
+        transform: scale(1.1);
+    }
+
+    .upload-info-text {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 10px;
+        font-style: italic;
+    }
+
+    /* ŞİFRE GÖSTERME BUTONU */
+    .password-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .password-toggle-btn {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        z-index: 10;
+        transition: color 0.3s;
+    }
+
+        .password-toggle-btn:hover {
+            color: #f1b317;
+        }
+</style>
+
+@if (TempData["Basari"] != null)
+{
+    <div id="success-alert" class="fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded shadow-lg transition-opacity duration-500 z-50">
+        <i class="fa fa-check-circle mr-2"></i> @TempData["Basari"]
+    </div>
+    <script>
+        setTimeout(function() {
+            var alertBox = document.getElementById('success-alert');
+            alertBox.style.opacity = '0';
+            setTimeout(() => alertBox.remove(), 500);
+            switchTab('login');
+        }, 5000);
+    </script>
+}
+
+@if (TempData["Hata"] != null)
+{
+    <div id="error-alert" class="fixed top-5 right-5 bg-red-500 text-white px-6 py-3 rounded shadow-lg transition-opacity duration-500 z-50">
+        <i class="fa fa-exclamation-triangle mr-2"></i> @TempData["Hata"]
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            if ("@TempData["Hata"]".includes("Şifre") || "@TempData["Hata"]".includes("e-posta")) {
+                switchTab('register');
+            }
+        });
+        setTimeout(function() {
+            var alertBox = document.getElementById('error-alert');
+            alertBox.style.opacity = '0';
+            setTimeout(() => alertBox.remove(), 500);
+        }, 7000);
+    </script>
+}
+
+<div id="login-card" class="mx-auto rounded-2xl p-8 glass-card flex flex-col"
+     style="width: 490px; height: 650px; display: flex; transition: opacity 0.3s ease;">
+
+    <div class="flex justify-center items-center gap-10 mb-8 border-b border-gray-600 pb-4">
+        <button class="text-white cursor-default" style="font-size: 1.5rem; font-weight: bold;">Giriş Yap</button>
+        <button class="text-gray-400 hover:text-white transition-all duration-300" style="font-size: 1.25rem; font-weight: normal;" onclick="switchTab('register')">Kayıt Ol</button>
+    </div>
+
+    <form action="/Auth/Login" method="post" class="flex-1 flex flex-col justify-center">
+        <div class="mb-6">
+            <label class="block mb-2 text-sm font-bold text-gray-300">E-Posta Adresiniz</label>
+            <input type="email" name="email" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors" placeholder="ornek@mail.com" required />
+        </div>
+
+        <div class="mb-6">
+            <label class="block mb-2 text-sm font-bold text-gray-300">Şifreniz</label>
+            <div class="password-container">
+                <input type="password" name="password" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors pr-10" placeholder="••••••••" required />
+                <button type="button" class="password-toggle-btn" onclick="togglePassword(this)">
+                    <i class="fa fa-eye"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-8 px-1">
+            <label class="flex items-center cursor-pointer">
+                <input type="checkbox" name="rememberMe" value="true" class="w-4 h-4 rounded border-gray-600" style="background-color: transparent; accent-color: #f1b317;">
+                <span class="ms-2 text-sm select-none text-gray-400">Beni Hatırla</span>
+            </label>
+            <a href="/Auth/SifremiUnuttum" class="text-sm hover:underline" style="color: #f1b317; font-weight: bold;">Şifremi Unuttum</a>
+        </div>
+
+        <button type="submit" class="w-full shadow-lg font-bold rounded-lg text-sm px-5 py-4 transition-transform hover:scale-105" style="background-color: #f1b317; color: #000; border: none; font-size: 1.1rem;">Giriş Yap</button>
+    </form>
+</div>
+
+<div id="register-card" class="mx-auto rounded-2xl p-8 glass-card flex flex-col"
+     style="width: 490px; height: 650px; display: none; transition: opacity 0.3s ease;">
+
+    <div class="flex justify-center items-center gap-10 mb-6 border-b border-gray-600 pb-4">
+        <button class="text-gray-400 hover:text-white transition-all duration-300" style="font-size: 1.25rem; font-weight: normal;" onclick="switchTab('login')">Giriş Yap</button>
+        <button class="text-white cursor-default" style="font-size: 1.5rem; font-weight: bold;">Kayıt Ol</button>
+    </div>
+
+    <form action="/Auth/Register" method="post" enctype="multipart/form-data" class="flex-1 flex flex-col custom-scroll">
+
+        <div class="profile-upload-wrapper">
+            <label for="profileImageInput" class="profile-upload" title="Profil Fotoğrafı Yükle">
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                    <i class="fa fa-camera"></i>
+                    <span>Fotoğraf</span>
+                </div>
+                <img id="imagePreview" src="#" alt="Profil Önizleme" />
+            </label>
+            <input type="file" id="profileImageInput" name="ProfilResimDosyasi" accept="image/*" style="display: none;" onchange="previewProfileImage(this)">
+            <p class="upload-info-text">Profil fotoğrafı yüklemek isteğe bağlıdır.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="block mb-2 text-sm font-bold text-gray-300">Adınız</label>
+                <input type="text" name="first_name" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors" placeholder="Adınız" required />
+            </div>
+            <div>
+                <label class="block mb-2 text-sm font-bold text-gray-300">Soyadınız</label>
+                <input type="text" name="last_name" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors" placeholder="Soyadınız" required />
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="block mb-2 text-sm font-bold text-gray-300">E-Posta Adresi</label>
+            <input type="email" name="reg_email" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors" placeholder="ornek@mail.com" required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="block mb-2 text-sm font-bold text-gray-300">Şifre</label>
+                <div class="password-container">
+                    <input type="password" name="reg_password" minlength="8" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors pr-8" placeholder="••••••••" required />
+                    <button type="button" class="password-toggle-btn" onclick="togglePassword(this)" style="right: 10px;">
+                        <i class="fa fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <label class="block mb-2 text-sm font-bold text-gray-300">Şifre (Tekrar)</label>
+                <div class="password-container">
+                    <input type="password" name="repeat_password" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors pr-8" placeholder="••••••••" required />
+                    <button type="button" class="password-toggle-btn" onclick="togglePassword(this)" style="right: 10px;">
+                        <i class="fa fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-[11px] text-gray-400 mb-4 px-1">* Şifreniz en az 8 karakter, 1 rakam ve 1 özel karakter içermelidir.</p>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div>
+                <label class="block mb-2 text-sm font-bold text-gray-300">Telefon</label>
+                <input type="tel" name="phone" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors" placeholder="0555..." required
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="11" />
+            </div>
+            <div>
+                <label class="block mb-2 text-sm font-bold text-gray-300">Şehir</label>
+                <select name="city" class="w-full px-4 py-3 rounded-lg outline-none glass-input transition-colors cursor-pointer" required>
+                    <option value="" disabled selected style="color: #333;">Şehir Seçiniz</option>
+                    @foreach (var il in sehirler)
+                    {
+                        <option value="@il" style="color: #333;">@il</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="w-full shadow-lg font-bold rounded-lg text-sm px-5 py-4 transition-transform hover:scale-105 mb-2" style="background-color: #f1b317; color: #000; border: none; font-size: 1.1rem;">Hesap Oluştur</button>
+    </form>
+</div>
+
+<script>
+    function previewProfileImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var preview = document.getElementById('imagePreview');
+                var placeholder = document.getElementById('uploadPlaceholder');
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function togglePassword(btn) {
+        var input = btn.previousElementSibling;
+        var icon = btn.querySelector("i");
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+
+    function switchTab(tabName) {
+        const loginCard = document.getElementById('login-card');
+        const registerCard = document.getElementById('register-card');
+
+        if (tabName === 'login') {
+            registerCard.style.display = 'none';
+            loginCard.style.display = 'flex';
+        } else {
+            loginCard.style.display = 'none';
+            registerCard.style.display = 'flex';
+        }
+    }
+</script>

@@ -1,0 +1,66 @@
+﻿@model HukukSitesi.Web.Models.SiteAyarlariViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid"><h1 class="m-0">Site Genel Ayarları</h1></div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        @if (ViewBag.Mesaj != null)
+        {
+            <div class="alert alert-success">@ViewBag.Mesaj</div>
+        }
+
+        <div class="card card-info">
+            <div class="card-header"><h3 class="card-title">Ayarlar</h3></div>
+
+            <form action="/Ayarlar/Guncelle" method="post">
+                <input type="hidden" name="SiteAyarlariID" value="@Model.SiteAyarlariID" />
+                <input type="hidden" name="LogoUrl" value="@Model.LogoUrl" /> <div class="card-body">
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label">Site Başlığı</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" name="SiteBaslik" value="@Model.SiteBaslik">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label">Telefon</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" name="Telefon" value="@Model.Telefon">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label">Email</label>
+                        <div class="col-sm-10">
+                            <input type="email" class="form-control" name="Email" value="@Model.Email">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label">Adres</label>
+                        <div class="col-sm-10">
+                            <textarea class="form-control" name="Adres" rows="2">@Model.Adres</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label">Footer Metni</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" name="FooterMetni" value="@Model.FooterMetni">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-info">Ayarları Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

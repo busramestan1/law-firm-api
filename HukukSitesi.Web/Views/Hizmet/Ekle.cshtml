@@ -1,0 +1,53 @@
+﻿@model HukukSitesi.Web.Models.HizmetViewModel
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <h1 class="m-0">Yeni Hizmet Ekle</h1>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">Hizmet Bilgileri</h3>
+            </div>
+
+            <form action="/Hizmet/Ekle" method="post" enctype="multipart/form-data" >
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Hizmet Başlığı</label>
+                        <input type="text" class="form-control" name="Baslik" placeholder="Örn: Ceza Hukuku" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Açıklama</label>
+                        <textarea class="form-control" name="Aciklama" rows="3" placeholder="Hizmet detaylarını giriniz..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>İkon Kodu (FontAwesome)</label>
+                        <input type="text" class="form-control" name="Ikon" placeholder="Örn: fa-gavel">
+                        <small class="text-muted">Örnekler: fa-gavel (Çekiç), fa-balance-scale (Terazi), fa-file-contract (Sözleşme)</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Kapak Fotoğrafı</label>
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" name="ResimDosyasi" id="customFile">
+                            <label class="custom-file-label" for="customFile">Dosya Seç</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                    <a href="/Hizmet/Index" class="btn btn-default float-right">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

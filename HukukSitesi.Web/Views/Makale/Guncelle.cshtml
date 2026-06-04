@@ -1,0 +1,62 @@
+﻿@model HukukSitesi.Web.Models.MakaleViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <h1 class="m-0">Makale Düzenle</h1>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-warning">
+            <div class="card-header"><h3 class="card-title">Makale Detayları</h3></div>
+
+            <form action="/Makale/Guncelle" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="MakaleID" value="@Model.MakaleID" />
+                <input type="hidden" name="ResimUrl" value="@Model.ResimUrl" />
+                <input type="hidden" name="YayinTarihi" value="@Model.YayinTarihi" />
+
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Başlık</label>
+                        <input type="text" class="form-control" name="Baslik" value="@Model.Baslik" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Özet</label>
+                        <textarea class="form-control" name="Ozet" rows="2">@Model.Ozet</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>İçerik</label>
+                        <textarea class="form-control" name="Icerik" rows="10" required>@Model.Icerik</textarea>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ResimUrl))
+                    {
+                        <div class="form-group">
+                            <label>Mevcut Kapak</label><br>
+                            <img src="@Model.ResimUrl" class="img-thumbnail" style="max-height: 150px;">
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        <label>Kapak Fotoğrafını Değiştir</label>
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" name="ResimDosyasi" id="customFile">
+                            <label class="custom-file-label" for="customFile">Yeni Dosya Seç</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-warning">Güncelle</button>
+                    <a href="/Makale/Index" class="btn btn-default float-right">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

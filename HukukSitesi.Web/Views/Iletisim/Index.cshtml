@@ -1,0 +1,60 @@
+﻿@model List<HukukSitesi.Web.Models.IletisimViewModel>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid"><h1 class="m-0">Gelen Kutusu</h1></div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-primary card-outline">
+            <div class="card-header">
+                <h3 class="card-title">Gelen Mesajlar</h3>
+                <div class="card-tools">
+                    <a href="/Iletisim/Giden" class="btn btn-sm btn-secondary"><i class="fas fa-paper-plane"></i> Giden Kutusuna Git</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive mailbox-messages">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="@(item.OkunduMu ? "" : "font-weight-bold bg-light")">
+                                    <td class="mailbox-name">@item.AdSoyad</td>
+                                    <td class="mailbox-subject">
+
+                                        @if (item.OkunduMu)
+                                        {
+                                            <span class="badge badge-success mr-2">Okundu</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning mr-2">Okunmadı</span>
+                                        }
+
+                                        <b>@item.Konu</b> -
+                                        <span class="text-muted font-weight-normal">
+                                            @(item.MesajMetni.Length > 50 ? item.MesajMetni.Substring(0, 50) + "..." : item.MesajMetni)
+                                        </span>
+                                    </td>
+                                    <td class="mailbox-date text-right">@item.KayitTarihi.ToString("dd MMM yyyy HH:mm")</td>
+                                    <td class="text-right">
+                                        <a href="/Iletisim/Oku/@item.IletisimMesajiID" class="btn btn-info btn-sm mr-2"><i class="fas fa-envelope-open-text"></i> Oku</a>
+                                        <a href="/Iletisim/Sil/@item.IletisimMesajiID" class="btn btn-danger btn-sm" onclick="return confirm('Silmek istediğine emin misin?')"><i class="fas fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.Any())
+                            {
+                                <tr><td colspan="4" class="text-center text-muted py-4">Gelen kutusu boş.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

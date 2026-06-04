@@ -1,0 +1,13 @@
+## .NET Core için gereksiz klasörleri engelle
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+
+## Paket yönetim klasörleri
+packages/
+_ReSharper*/
+
+## Yapılandırma dosyalarında gizli şifreler olabileceği için opsiyonel (Eğer şifren yoksa gönderebilirsin)
+# appsettings.Development.json

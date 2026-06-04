@@ -1,0 +1,137 @@
+﻿@model HukukSitesi.Web.Models.KullaniciViewModel
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // 81 İl Listesi
+    string[] sehirler = { "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak" };
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <h1 class="m-0 text-dark">Kullanıcı Yönetimi</h1>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-success shadow">
+
+            <div class="card-header">
+                <h3 class="card-title">Yeni Kullanıcı Oluştur</h3>
+            </div>
+
+            @* ÖNEMLİ: Dosya yükleme için enctype eklendi *@
+            <form action="/Kullanici/Ekle" method="post" enctype="multipart/form-data">
+
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label>Ad Soyad</label>
+                                <input type="text" class="form-control" name="AdSoyad" placeholder="Ad ve Soyad giriniz" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email (Giriş İçin)</label>
+                                <input type="email" class="form-control" name="Email" placeholder="ornek@hukuk.com" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Şifre</label>
+                                        <input type="password" class="form-control" name="SifreHash" placeholder="Güçlü bir şifre belirleyin" required>
+                                        <p class="mt-1 text-xs text-muted small"><i class="fas fa-info-circle"></i> En az 8 karakter.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Telefon Numarası</label>
+                                        <input type="text" class="form-control" name="Telefon" placeholder="05xxxxxxxxx" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Şehir</label>
+                                        <select class="form-control" name="Sehir">
+                                            <option value="">-- Şehir Seçiniz --</option>
+                                            @foreach (var il in sehirler)
+                                            {
+                                                <option value="@il">@il</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Kullanıcı Rolü</label>
+                                        <select class="form-control" name="Rol" required>
+                                            <option value="User" selected>Müvekkil (User)</option>
+                                            <option value="Avukat">Avukat</option>
+                                            <option value="Editor">Editör</option>
+                                            <option value="Admin">Yönetici (Admin)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 text-center d-flex flex-column justify-content-center align-items-center" style="background-color: #f8f9fa; border-radius: 10px;">
+                            <label class="mb-3">Profil Resmi</label>
+
+                            <img id="previewImg" src="/site/img/default-user.png" class="img-circle elevation-2 mb-3" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #28a745;">
+
+                            <div class="form-group w-75">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" name="ProfilResimDosyasi" id="ProfilResimDosyasi" accept="image/*" onchange="previewFile()">
+                                    <label class="custom-file-label text-left" for="ProfilResimDosyasi">Resim Seç</label>
+                                </div>
+                                <small class="text-muted">Jpg, Png formatları önerilir.</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-success font-weight-bold px-4">
+                        <i class="fas fa-save mr-1"></i> Kullanıcıyı Kaydet
+                    </button>
+                    <a href="/Kullanici/Index" class="btn btn-default float-right">
+                        <i class="fas fa-times mr-1"></i> İptal
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function previewFile() {
+        const preview = document.querySelector('#previewImg');
+        const file = document.querySelector('#ProfilResimDosyasi').files[0];
+        const reader = new FileReader();
+
+        reader.addEventListener("load", function () {
+            preview.src = reader.result;
+        }, false);
+
+        if (file) {
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Dosya seçilince label ismini güncelleme (Bootstrap Custom File Input için)
+    document.querySelector('.custom-file-input').addEventListener('change', function(e){
+        var fileName = document.getElementById("ProfilResimDosyasi").files[0].name;
+        var nextSibling = e.target.nextElementSibling;
+        nextSibling.innerText = fileName;
+    });
+</script>

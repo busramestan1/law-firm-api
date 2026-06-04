@@ -1,0 +1,386 @@
+﻿@model HukukSitesi.Web.Models.KulHomeViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+    /* =========================================
+               2. COOLEY TARZI MODERN HERO SLIDER
+               ========================================= */
+    .hero-slider-wrap {
+        position: relative;
+        width: 100%;
+        height: 85vh; /* Boyutu biraz kıstık, çok yer kaplamasın */
+        overflow: hidden;
+        background: #000;
+    }
+
+    .hero-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 1.2s ease-in-out, visibility 1.2s;
+        display: flex;
+        align-items: center;
+        padding-left: 10%;
+    }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+    .hero-slide-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center; /* RESİMLERİN ODAK NOKTASINI ORTALAR */
+        opacity: 0.4;
+        transform: scale(1.05);
+        transition: transform 6s linear;
+    }
+
+    .hero-slide.active .hero-slide-bg {
+        transform: scale(1);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 3;
+        max-width: 800px;
+    }
+
+    /* MASKELENMİŞ YAZI EFEKTİ */
+    .mask-wrap {
+        overflow: hidden;
+        margin-bottom: 5px;
+    }
+
+    .slide-text {
+        font-size: 5.5rem;
+        font-weight: 900;
+        line-height: 1.1;
+        margin: 0;
+        color: #fff !important; /* Slider yazısı her zaman beyaz kalmalı */
+        transform: translateY(-100%);
+        transition: transform 1s cubic-bezier(0.25, 1, 0.25, 1);
+    }
+
+    .hero-slide.active .slide-text {
+        transform: translateY(0);
+    }
+
+    .delay-1 {
+        transition-delay: 0.2s;
+    }
+
+    .delay-2 {
+        transition-delay: 0.4s;
+        color: var(--accent) !important;
+    }
+
+    .delay-3 {
+        transition-delay: 0.6s;
+        font-size: 1.5rem;
+        font-weight: normal;
+        color: #ddd !important;
+    }
+
+    @@media (max-width: 768px) {
+        .slide-text {
+            font-size: 3rem;
+        }
+
+        .hero-slide {
+            padding-left: 5%;
+            padding-right: 5%;
+            text-align: center;
+            justify-content: center;
+        }
+    }
+
+    /* =========================================
+               3. KARTLAR VE İÇERİK BÖLÜMLERİ
+               ========================================= */
+    .modern-section {
+        padding: 100px 0;
+    }
+
+    .news-box {
+        background: var(--bg-card);
+        padding: 40px;
+        border-left: 4px solid var(--accent);
+        height: 100%;
+        transition: transform 0.4s ease, background 0.3s;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+        .news-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .news-box a {
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: bold;
+            line-height: 1.4;
+            transition: 0.3s;
+        }
+
+        .news-box:hover a {
+            color: var(--accent) !important;
+        }
+
+    .single_practice {
+        background: var(--bg-card);
+        padding: 50px 30px;
+        text-align: center;
+        height: 100%;
+        border: 1px solid var(--border-color);
+        transition: all 0.4s ease;
+    }
+
+        .single_practice h3 {
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .single_practice p {
+            font-size: 1rem;
+        }
+
+        .single_practice i {
+            font-size: 50px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 25px;
+            transition: 0.4s;
+        }
+
+        .single_practice:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+            .single_practice:hover i {
+                transform: scale(1.1);
+            }
+
+    .lern_more {
+        color: var(--accent) !important;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 20px;
+        display: inline-block;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .lern_more:hover {
+            filter: brightness(1.2);
+        }
+
+    .gs-slide-up {
+        visibility: hidden;
+    }
+</style>
+
+<section class="hero-slider-wrap">
+    <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop" class="hero-slide-bg" alt="Modern Hukuk Mimari">
+        <div class="hero-content">
+            <div class="mask-wrap"><h1 class="slide-text">Geleneklerin</h1></div>
+            <div class="mask-wrap"><h1 class="slide-text delay-1 delay-2">Ötesinde.</h1></div>
+            <div class="mask-wrap"><p class="slide-text delay-3 mt-3">Modern Hukuk Çözümleri ve Yenilikçi Yaklaşımlar.</p></div>
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=2000&auto=format&fit=crop" class="hero-slide-bg" alt="Hukuk Tokmak">
+        <div class="hero-content">
+            <div class="mask-wrap"><h1 class="slide-text">Adaletin</h1></div>
+            <div class="mask-wrap"><h1 class="slide-text delay-1 delay-2">Işığında.</h1></div>
+            <div class="mask-wrap"><p class="slide-text delay-3 mt-3">Şeffaf, Güvenilir ve Kararlı Savunma Gücü.</p></div>
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop" class="hero-slide-bg" alt="Premium Ofis">
+        <div class="hero-content">
+            <div class="mask-wrap"><h1 class="slide-text">Geleceğinizi</h1></div>
+            <div class="mask-wrap"><h1 class="slide-text delay-1 delay-2">Güvenceye Alıyoruz.</h1></div>
+            <div class="mask-wrap"><p class="slide-text delay-3 mt-3">İş Dünyasında Stratejik Hukuki Danışmanlık.</p></div>
+        </div>
+    </div>
+</section>
+
+<article class="modern-section container">
+    <div class="row mb-5">
+        <div class="col-12 gs-slide-up text-center text-md-left">
+            <span class="eyebrow">Duyurular</span>
+            <h2 class="display-4 font-weight-bold">Öne Çıkan Gelişmeler</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-4 gs-slide-up">
+            <div class="news-box d-flex flex-column">
+                <h3 class="mb-4"><a href="#">Büyük Ölçekli Şirket Birleşmesinde Stratejik Danışmanlık Sağlandı</a></h3>
+                <p class="mt-auto text-muted mb-0"><small class="theme-text">Basın Bülteni</small> &nbsp;•&nbsp; 22 Oca 2026</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4 gs-slide-up">
+            <div class="news-box d-flex flex-column">
+                <h3 class="mb-4"><a href="#">Teknoloji Yatırımlarında Yasal Düzenlemeler ve Yeni Fırsatlar</a></h3>
+                <p class="mt-auto text-muted mb-0"><small class="theme-text">Makale</small> &nbsp;•&nbsp; 8 Oca 2026</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4 gs-slide-up">
+            <div class="news-box d-flex flex-column">
+                <h3 class="mb-4"><a href="#">2026 Yılının En İyi Hukuk Büroları Listesine Girmeyi Başardık</a></h3>
+                <p class="mt-auto text-muted mb-0"><small class="theme-text">Basında Biz</small> &nbsp;•&nbsp; 14 Kas 2025</p>
+            </div>
+        </div>
+    </div>
+</article>
+
+<article id="hizmetler" class="modern-section" style="background-color: transparent; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-xl-12 gs-slide-up text-center text-md-left">
+                <span class="eyebrow">Key Services</span>
+                <h2 class="display-4 font-weight-bold mb-3">Başlıca Hizmetlerimiz</h2>
+                <p style="font-size:1.1rem; color:var(--text-muted);">Uzman avukat kadromuzla, bireysel ve kurumsal ihtiyaçlarınıza yönelik<br>kapsamlı hukuki çözümler üretiyoruz.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-lg-5">
+        <div class="row">
+            @foreach (var hizmet in Model.Hizmetler)
+            {
+                <div class="col-xl-3 col-md-6 mb-4 gs-slide-up">
+                    <div class="single_practice d-flex flex-column">
+
+                        @if (!string.IsNullOrEmpty(hizmet.KapakResimUrl))
+                        {
+                            <img src="@hizmet.KapakResimUrl" alt="@hizmet.Baslik" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; margin-bottom: 25px; border: 2px solid var(--accent); padding: 5px; margin-left: auto; margin-right: auto;">
+                        }
+                        else
+                        {
+                            <i class="flaticon-balance"></i>
+                        }
+
+                        <h3>@hizmet.Baslik</h3>
+
+                        <p class="flex-grow-1" style="color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0;">
+                            @hizmet.Aciklama
+                        </p>
+
+                        <a href="/KulHome/HizmetDetay/@hizmet.HizmetID" class="lern_more mt-auto">Detaylı Bilgi <i class="fa fa-angle-right ml-1"></i></a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="row mt-4 gs-slide-up">
+            <div class="col-12 text-right">
+                <a href="/KulHome/Hizmetlerimiz" class="btn btn-lg font-weight-bold transition-transform hover:scale-105"
+                   style="background-color: transparent; border: 2px solid var(--accent); color: var(--text-main); border-radius: 50px; padding: 10px 30px;">
+                    Tüm Hizmetlerimizi Gör <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</article>
+
+<article id="makaleler" class="modern-section container">
+    <div class="row">
+        <div class="col-12 gs-slide-up mb-5 text-center text-md-left">
+            <span class="eyebrow">Makaleler</span>
+            <h2 class="display-4 font-weight-bold">Hukuki İncelemeler</h2>
+        </div>
+    </div>
+
+    @if (Model.Makaleler == null || Model.Makaleler.Count == 0)
+    {
+        <p class="text-muted gs-slide-up">Henüz yayınlanmış bir makale bulunmamaktadır.</p>
+    }
+    else
+    {
+        foreach (var makale in Model.Makaleler)
+        {
+            <div class="row border-bottom pb-4 mb-4 gs-slide-up" style="border-color: var(--border-color) !important;">
+                <div class="col-md-9 d-flex flex-column justify-content-center">
+                    <h3 class="h4 font-weight-bold mb-2">
+                        <a href="/KulHome/MakaleDetay/@makale.MakaleID" class="text-decoration-none hover-theme" style="color: var(--text-main);">@makale.Baslik</a>
+                    </h3>
+
+                    <p style="color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; font-size: 0.95rem;">
+                        @makale.Ozet
+                    </p>
+                </div>
+
+                <div class="col-md-3 text-md-right mt-3 mt-md-0 d-flex flex-column justify-content-center">
+                    <span class="theme-text font-weight-bold d-block text-uppercase" style="letter-spacing: 1px; font-size:0.8rem;">
+                        Makale
+                    </span>
+                    <small class="text-muted">@makale.YayinTarihi.ToString("dd MMMM yyyy")</small>
+                </div>
+            </div>
+        }
+    }
+</article>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // --- 2. HERO OTOMATİK SLIDER İŞLEMLERİ ---
+        const slides = document.querySelectorAll(".hero-slide");
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add("active");
+        }
+        setInterval(nextSlide, 6000); // 6 Saniyede bir değişir
+
+        // --- 3. GSAP SCROLL ANİMASYONLARI (Sürekli Çalışır) ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.set(".gs-slide-up", { visibility: "visible" });
+
+        const slideUpElements = gsap.utils.toArray(".gs-slide-up");
+
+        slideUpElements.forEach(element => {
+            gsap.from(element, {
+                y: 80,             // Mesafe uzun (Zıplama hissini artırır)
+                opacity: 0,
+                duration: 0.5,     // YARI YARIYA HIZLANDIRDIK (0.5 saniye)
+                ease: "back.out(1.5)", // YENİ: Element biraz yukarı taşıp tık diye yerine oturur (Tatlı bir zıplama)
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 95%", // Ekrana girer girmez anında patlar, bekletmez
+                    toggleActions: "play reverse play reverse" // Sürekli tekrar eder
+                }
+            });
+        });
+
+    });
+</script>

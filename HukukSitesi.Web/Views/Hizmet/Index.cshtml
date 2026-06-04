@@ -1,0 +1,93 @@
+﻿@model List<HukukSitesi.Web.Models.HizmetViewModel>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Hizmetlerimiz</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Admin">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Hizmetler</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Kayıtlı Hizmet Listesi</h3>
+                <div class="card-tools">
+                    <a href="/Hizmet/Ekle" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Yeni Hizmet Ekle
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped">
+                  
+                    <thead>
+                        <tr>
+                            <th style="width: 10px">#</th>
+                            <th style="width: 10%">Kapak</th>
+                            <th>Başlık</th>
+                            <th>Açıklama</th>
+                            <th>İkon</th>
+                            <th style="width: 150px">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.KapakResimUrl))
+                                    {
+                                        <img src="@item.KapakResimUrl" class="img-thumbnail" style="height: 50px; width: 50px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">Yok</span>
+                                    }
+                                </td>
+                                <td>@item.HizmetID</td>
+                                <td>@item.Baslik</td>
+                                <td>
+                                    @if (item.Aciklama.Length > 50)
+                                    {
+                                        @item.Aciklama.Substring(0, 50) <text>...</text>
+                                    }
+                                    else
+                                    {
+
+                                        @item.Aciklama
+                                    }
+                                </td>
+                                <td><i class="fas @item.Ikon"></i> (@item.Ikon)</td>
+
+                                <td>
+                                    <a href="/Hizmet/Guncelle/@item.HizmetID" class="btn btn-warning btn-sm mr-2">
+                                        <i class="fas fa-edit"></i> Düzenle
+                                    </a>
+                                    <a href="/Hizmet/Sil/@item.HizmetID" class="btn btn-danger btn-sm" onclick="return confirm('Silmek istediğine emin misin?')">
+                                        <i class="fas fa-trash"></i> Sil
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

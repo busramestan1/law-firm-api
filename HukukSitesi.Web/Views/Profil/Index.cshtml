@@ -1,0 +1,294 @@
+﻿@model HukukSitesi.Web.Models.ProfilViewModel
+@{
+    ViewData["Title"] = "Profilim ve Hesap Ayarları";
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+
+    string[] sehirler = { "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak" };
+}
+
+<style>
+    /* 1. SEKME TASARIMI */
+    .profil-tabs .nav-link {
+        color: var(--text-muted) !important;
+        background-color: transparent !important;
+        border: none !important;
+        border-bottom: 2px solid transparent !important;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .profil-tabs .nav-link:hover {
+            color: var(--text-main) !important;
+        }
+
+        .profil-tabs .nav-link.active {
+            color: var(--accent) !important;
+            background-color: transparent !important;
+            border-bottom: 2px solid var(--accent) !important;
+        }
+
+    /* 2. DROPDOWN (SELECT) TAMİRİ */
+    #CitySelectBox {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        height: 50px !important;
+        padding: 10px 40px 10px 15px !important;
+        border-radius: 8px !important;
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 15px center !important;
+        background-size: 16px !important;
+    }
+
+    /* LIGHT MODE */
+    :root #CitySelectBox {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #ced4da !important;
+    }
+
+    /* DARK MODE */
+    [data-theme="dark"] #CitySelectBox {
+        background-color: #1f2937 !important;
+        color: #ffffff !important;
+        border: 1px solid #4a5568 !important;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+    }
+
+    #CitySelectBox option {
+        background-color: #ffffff;
+        color: #000000;
+        padding: 10px;
+    }
+
+    [data-theme="dark"] #CitySelectBox option {
+        background-color: #333333;
+        color: #ffffff;
+    }
+
+    label {
+        cursor: default !important;
+    }
+
+    /* PROFİL RESMİ DÜZENLEME BUTONU */
+    .profile-img-container {
+        position: relative;
+        width: 130px;
+        height: 130px;
+        margin: 0 auto;
+    }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+        }
+
+    .edit-photo-btn {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background-color: var(--accent);
+        color: #000;
+        border: none;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        transition: transform 0.2s;
+    }
+
+        .edit-photo-btn:hover {
+            transform: scale(1.1);
+        }
+</style>
+
+@if (TempData["Basari"] != null)
+{
+    <div id="success-alert" class="fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded shadow-lg transition-opacity duration-500" style="z-index:9999; position:fixed; top:100px; right:20px;">
+        <i class="fa fa-check-circle mr-2"></i> @TempData["Basari"]
+    </div>
+    <script>setTimeout(() => { document.getElementById('success-alert').style.opacity = '0'; setTimeout(() => document.getElementById('success-alert').remove(), 500); }, 5000);</script>
+}
+@if (TempData["Hata"] != null)
+{
+    <div id="error-alert" class="fixed top-5 right-5 bg-red-500 text-white px-6 py-3 rounded shadow-lg transition-opacity duration-500" style="z-index:9999; position:fixed; top:100px; right:20px;">
+        <i class="fa fa-exclamation-triangle mr-2"></i> @TempData["Hata"]
+    </div>
+    <script>setTimeout(() => { document.getElementById('error-alert').style.opacity = '0'; setTimeout(() => document.getElementById('error-alert').remove(), 500); }, 5000);</script>
+}
+
+<div class="container py-5" style="margin-top: 120px; min-height: 70vh;">
+    <div class="row">
+
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-lg text-center p-4" style="background-color: var(--bg-card); border-radius: 15px;">
+
+                <div class="profile-img-container mb-4">
+                    @if (!string.IsNullOrEmpty(Model.ProfilResimYolu))
+                    {
+                        <img src="@Model.ProfilResimYolu" alt="Profil Resmi">
+                    }
+                    else
+                    {
+                        <div class="d-flex justify-content-center align-items-center" style="width: 100%; height: 100%; border-radius: 50%; background-color: var(--accent); color: #000; font-size: 3rem; font-weight: bold; border: 4px solid var(--bg-main);">
+                            @{
+                                var adSoyadDizisi = Model.AdSoyad.Split(' ');
+                                string basHarfler = "";
+                                if (adSoyadDizisi.Length > 0) basHarfler += adSoyadDizisi[0].Substring(0, 1).ToUpper();
+                                if (adSoyadDizisi.Length > 1) basHarfler += adSoyadDizisi[adSoyadDizisi.Length - 1].Substring(0, 1).ToUpper();
+                            }
+                            @basHarfler
+                        </div>
+                    }
+
+                    <label for="quickUpload" class="edit-photo-btn" title="Fotoğrafı Değiştir">
+                        <i class="fa fa-camera"></i>
+                    </label>
+                </div>
+
+                <h3 class="font-weight-bold" style="color: var(--text-main);">@Model.AdSoyad</h3>
+                <p class="text-muted mb-4">Müvekkil Hesabı</p>
+                <hr style="border-color: var(--border-color);">
+                <ul class="list-unstyled text-left mt-4" style="color: var(--text-muted); line-height: 2.5;">
+                    <li><span class="mr-2">✉️</span> @Model.Email</li>
+                    <li><span class="mr-2">📞</span> @(string.IsNullOrEmpty(Model.Telefon) ? "Belirtilmemiş" : Model.Telefon)</li>
+                    <li><span class="mr-2">📍</span> @(string.IsNullOrEmpty(Model.Sehir) ? "Belirtilmemiş" : Model.Sehir)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg" style="background-color: var(--bg-card); border-radius: 15px; overflow: hidden;">
+
+                <div class="card-header border-0 bg-transparent p-0">
+                    <ul class="nav nav-tabs nav-fill profil-tabs" id="profilTabs" role="tablist" style="border-bottom: 2px solid var(--border-color);">
+                        <li class="nav-item">
+                            <a class="nav-link active font-weight-bold py-3" id="bilgi-tab" data-toggle="tab" href="#bilgi" role="tab">Kişisel Bilgiler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link font-weight-bold py-3" id="guvenlik-tab" data-toggle="tab" href="#guvenlik" role="tab">Şifre Değiştir</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-body p-5 tab-content" id="profilTabsContent">
+
+                    <div class="tab-pane fade show active" id="bilgi" role="tabpanel">
+                        <h4 class="mb-4 font-weight-bold" style="color: var(--text-main);">Profil Bilgilerini Güncelle</h4>
+
+                        <form action="/Profil/BilgiGuncelle" method="post" enctype="multipart/form-data" id="profilForm">
+
+                            <input type="file" name="ProfilResimDosyasi" id="quickUpload" style="display: none;" onchange="previewAndSubmit(this)">
+
+                            <div class="form-group mb-4">
+                                <label style="color: var(--text-muted); font-size: 0.9rem;">Ad Soyad</label>
+                                <input type="text" name="AdSoyad" value="@Model.AdSoyad" class="form-control px-4 py-3" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label style="color: var(--text-muted); font-size: 0.9rem;">E-Posta Adresi</label>
+                                <input type="email" name="Email" value="@Model.Email" class="form-control px-4 py-3" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Telefon Numaranız</label>
+                                    <input type="tel" name="Telefon" value="@Model.Telefon"
+                                           class="form-control px-4 py-3"
+                                           style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;"
+                                           placeholder="05551234567"
+                                           maxlength="11"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                </div>
+
+                                <div class="col-md-6 form-group mb-4">
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Şehir</label>
+                                    <select name="Sehir" id="CitySelectBox" class="form-control px-4 py-3 cursor-pointer">
+                                        @if (string.IsNullOrEmpty(Model.Sehir))
+                                        {
+                                            <option value="" disabled selected>Şehir Seçiniz</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="" disabled>Şehir Seçiniz</option>
+                                        }
+
+                                        @foreach (var il in sehirler)
+                                        {
+                                            if (!string.IsNullOrEmpty(Model.Sehir) && Model.Sehir.Trim() == il)
+                                            {
+                                                <option value="@il" selected>@il</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@il">@il</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label style="color: var(--text-muted); font-size: 0.9rem;">Profil Fotoğrafı (Değiştirmek İçin)</label>
+                                <input type="file" name="ProfilResimDosyasi" class="form-control pt-2" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); height: 50px;">
+                            </div>
+
+                            <button type="submit" class="btn px-5 py-3 mt-3 font-weight-bold transition-transform hover:scale-105" style="background-color: var(--accent); color: #000; border-radius: 8px;">Kaydet ve Güncelle</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="guvenlik" role="tabpanel">
+                        <h4 class="mb-4 font-weight-bold" style="color: var(--text-main);">Hesap Güvenliği</h4>
+                        <form action="/Profil/SifreDegistir" method="post">
+                            <div class="form-group mb-4">
+                                <label style="color: var(--text-muted); font-size: 0.9rem;">Mevcut Şifreniz</label>
+                                <input type="password" name="EskiSifre" class="form-control px-4 py-3" placeholder="••••••••" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+                            <hr class="my-4" style="border-color: var(--border-color);">
+                            <div class="form-group mb-4">
+                                <label style="color: var(--text-muted); font-size: 0.9rem;">Yeni Şifreniz</label>
+                                <input type="password" name="YeniSifre" class="form-control px-4 py-3" placeholder="••••••••" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                                <small class="form-text mt-2" style="color: var(--text-muted);">En az 8 karakter, hem harf hem rakam içermelidir.</small>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label style="color: var(--text-muted); font-size: 0.9rem;">Yeni Şifreniz (Tekrar)</label>
+                                <input type="password" name="YeniSifreTekrar" class="form-control px-4 py-3" placeholder="••••••••" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px;" required>
+                            </div>
+                            <button type="submit" class="btn px-5 py-3 mt-3 font-weight-bold transition-transform hover:scale-105" style="background-color: #ef4444; color: #fff; border-radius: 8px;">Şifremi Değiştir</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+            $('.nav-link').css('color', 'var(--text-muted)');
+            $(e.target).css('color', 'var(--text-main)');
+            if(document.getElementById('error-alert')) {
+                 $('#guvenlik-tab').tab('show');
+            }
+        });
+    });
+
+    // Sol taraftaki kamera butonuna basınca dosya seçilirse kullanıcıya bilgi ver
+    function previewAndSubmit(input) {
+        if (input.files && input.files[0]) {
+            alert("Resim seçildi! Kaydetmek için 'Kaydet ve Güncelle' butonuna basınız.");
+        }
+    }
+</script>

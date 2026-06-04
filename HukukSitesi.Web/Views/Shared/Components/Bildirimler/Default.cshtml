@@ -1,0 +1,40 @@
+﻿@model List<HukukSitesi.Web.Models.BildirimViewModel>
+
+<li class="nav-item dropdown">
+    <a class="nav-link" data-toggle="dropdown" href="#" aria-expanded="false">
+        <i class="far fa-bell" style="font-size: 1.2rem;"></i>
+        @if (Model.Count > 0)
+        {
+            <span class="badge badge-warning navbar-badge" style="font-size: 0.7rem;">@Model.Count</span>
+        }
+    </a>
+
+    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right shadow-sm">
+        <span class="dropdown-header font-weight-bold">Son @Model.Count Bildirim</span>
+        <div class="dropdown-divider"></div>
+
+        @foreach (var item in Model)
+        {
+            <a href="@item.Link" class="dropdown-item">
+                <div class="media">
+                    <div class="media-body">
+                        <h3 class="dropdown-item-title font-weight-bold text-sm">
+                            <i class="@item.Ikon @item.Renk mr-1"></i>
+                            <span class="d-inline-block text-truncate" style="max-width: 160px; vertical-align: bottom;">@item.Baslik</span>
+                        </h3>
+                        <p class="text-sm text-muted mt-1 mb-0"><i class="far fa-clock mr-1"></i> @item.GecenSure</p>
+                    </div>
+                </div>
+            </a>
+            <div class="dropdown-divider"></div>
+        }
+
+        @if (Model.Count == 0)
+        {
+            <a href="#" class="dropdown-item text-center text-muted">Yeni hareket yok.</a>
+            <div class="dropdown-divider"></div>
+        }
+
+        <a href="/Bildirim/Index" class="dropdown-item dropdown-footer font-weight-bold bg-light">Tüm Sistem Hareketlerini Gör</a>
+    </div>
+</li>

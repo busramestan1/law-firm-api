@@ -1,0 +1,40 @@
+﻿@model HukukSitesi.Web.Models.HizmetViewModel
+@{
+    // Sayfanın başlığına (Sekmeye) hizmetin kendi adını yazdırıyoruz (Örn: Ceza Hukuku)
+    ViewData["Title"] = Model.Baslik;
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+<div class="container py-5" style="margin-top: 100px; min-height: 70vh;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card shadow-lg border-0 rounded-lg overflow-hidden" style="background-color: var(--bg-card);">
+
+                <img src="@(string.IsNullOrEmpty(Model.KapakResimUrl) ? "/site/img/practice/1.png" : Model.KapakResimUrl)" alt="@Model.Baslik" class="w-100" style="height: 400px; object-fit: cover;">
+
+                <div class="card-body p-5">
+
+                    <h1 class="font-weight-bold mb-4" style="color: var(--text-main);">@Model.Baslik</h1>
+
+                    <div class="hizmet-icerik" style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem;">
+                        @Html.Raw(Model.Aciklama)
+                    </div>
+
+                    <hr class="my-5" style="border-color: var(--border-color);">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="/KulHome/Hizmetlerimiz" class="btn btn-outline-secondary" style="border-radius: 8px;">
+                            <i class="fa fa-arrow-left mr-2"></i> Hizmetlere Dön
+                        </a>
+                        <a href="/KulHome/Iletisim" class="btn transition-transform hover:scale-105" style="background-color: var(--accent); color: #000; font-weight: bold; border-radius: 8px;">
+                            Hukuki Destek Al
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

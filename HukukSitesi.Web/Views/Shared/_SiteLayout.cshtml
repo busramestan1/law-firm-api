@@ -1,0 +1,364 @@
+﻿<!doctype html>
+<html class="no-js" lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Hukuk Sistemi - @ViewData["Title"]</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="~/site/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/site/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/site/css/magnific-popup.css">
+    <link rel="stylesheet" href="~/site/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/site/css/themify-icons.css">
+    <link rel="stylesheet" href="~/site/css/nice-select.css">
+    <link rel="stylesheet" href="~/site/css/flaticon.css">
+    <link rel="stylesheet" href="~/site/css/gijgo.css">
+    <link rel="stylesheet" href="~/site/css/slicknav.css">
+    <link rel="stylesheet" href="~/site/css/style.css">
+
+    <style>
+        /* =========================================
+                   KESİN RENK MOTORU (BLACK & WHITE)
+                   ========================================= */
+
+        /* 1. LIGHT MODE (AYDINLIK) -> YAZILAR SİMSİYAH */
+        :root {
+            --bg-main: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            --bg-glass: rgba(255, 255, 255, 0.98); /* Header Arka Planı */
+            /* DİKKAT: TAM SİYAH (#000000) */
+            --text-main: #000000 !important;
+            --text-muted: #000000 !important;
+            --border-color: #000000;
+            --accent: #d4af37; /* Altın Sarısı */
+        }
+
+        /* 2. DARK MODE (KARANLIK) -> YAZILAR BEMBEYAZ */
+        [data-theme="dark"] {
+            --bg-main: linear-gradient(135deg, #111827 0%, #000000 100%);
+            --bg-glass: rgba(0, 0, 0, 0.95);
+            /* DİKKAT: TAM BEYAZ (#FFFFFF) */
+            --text-main: #ffffff !important;
+            --text-muted: #e5e5e5 !important;
+            --border-color: #444444;
+            --accent: #f1b317;
+        }
+
+        /* =========================================
+                   GENEL AYARLAR
+                   ========================================= */
+        body {
+            background-image: var(--bg-main) !important;
+            background-attachment: fixed !important;
+            color: var(--text-main) !important;
+            padding-top: 85px; /* Sabit Header Boşluğu */
+        }
+
+        /* Tüm yazıları temaya zorla */
+        h1, h2, h3, h4, h5, h6, p, span, a, li, i, label, div {
+            color: var(--text-main) !important;
+            transition: color 0.2s ease;
+        }
+
+            a:hover, li a:hover, i:hover {
+                color: var(--accent) !important;
+                text-decoration: none;
+            }
+
+        /* HEADER (SABİT) */
+        .header-area {
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            
+            width: 100%;
+            z-index: 9999;
+            background-color: var(--bg-glass) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: var(--bg-glass) !important;
+            border-top: 1px solid var(--border-color);
+        }
+
+            .footer a:hover {
+                transform: translateX(5px);
+            }
+
+        /* HEADER BUTONLARI */
+        .btn-dynamic-auth {
+            border: 2px solid var(--text-main) !important;
+            color: var(--text-main) !important;
+            background: transparent;
+            border-radius: 50px;
+            padding: 5px 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+            .btn-dynamic-auth:hover {
+                background-color: var(--accent) !important;
+                border-color: var(--accent) !important;
+                color: #000 !important;
+            }
+
+        /* DROPDOWN */
+        .dropdown-menu {
+            background-color: var(--bg-glass) !important;
+            border: 1px solid var(--text-main) !important;
+        }
+
+        .dropdown-item {
+            color: var(--text-main) !important;
+        }
+
+            .dropdown-item:hover {
+                background-color: var(--accent) !important;
+                color: #000 !important;
+            }
+
+        /* MOBİL MENÜ */
+        .slicknav_menu {
+            background: transparent !important;
+        }
+
+        .slicknav_btn {
+            margin-top: 25px !important;
+        }
+
+        .slicknav_icon-bar {
+            background-color: var(--text-main) !important;
+        }
+
+        .slicknav_nav {
+            background: var(--bg-glass) !important;
+        }
+
+            .slicknav_nav a {
+                color: var(--text-main) !important;
+            }
+
+        /* =========================================================
+                   [ÇÖZÜM BURADA] İÇ SAYFA SİYAH KUTU KALDIRMA (BRADCAM)
+                   ========================================================= */
+
+        /* 1. KUTUNUN KENDİSİNİ ŞEFFAF YAP */
+        .bradcam_area, .slider_area, .page-title-area {
+            background-color: transparent !important; /* Siyah rengi sil */
+            background-image: none !important; /* Arka plan resmini sil */
+            background: transparent !important; /* Garanti olsun */
+            box-shadow: none !important; /* Gölgeyi sil */
+            border-bottom: 1px solid var(--border-color); /* Altına ince çizgi çekelim şık dursun */
+            /* Eğer yükseklik sorunu olursa padding ile açalım */
+            padding-top: 100px !important;
+            padding-bottom: 50px !important;
+        }
+
+            /* 2. KUTUNUN ÜZERİNDEKİ SİYAH PERDEYİ (OVERLAY) KALDIR */
+            .bradcam_area::before, .slider_area::before, .page-title-area::before,
+            .bradcam_area:before, .slider_area:before, .page-title-area:before {
+                display: none !important;
+                content: none !important;
+                background: transparent !important;
+                opacity: 0 !important;
+            }
+
+        /* 3. BAŞLIK YAZISINI TEMAYA UYDUR */
+        .bradcam_text h3, .bradcam_text p, .bradcam_text a {
+            color: var(--text-main) !important; /* Light modda SİYAH olacak */
+            text-shadow: none !important; /* Siyah gölgeyi kaldır */
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-area py-2">
+            <div class="container-fluid px-3">
+                <div class="row align-items-center">
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 col-6">
+                        <div class="logo-img">
+                            <a href="/KulHome/Index" class="d-flex align-items-center" style="text-decoration: none;">
+                                <i class="fa fa-balance-scale fa-2x mr-2"></i>
+                                <h4 class="mb-0" style="font-weight: 800; text-transform:uppercase;">HukukSistemi</h4>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-7 col-lg-7 d-none d-lg-block">
+                        <div class="main-menu">
+                            <nav>
+                                <ul id="navigation" class="d-flex justify-content-center align-items-center mb-0" style="list-style: none; gap: 20px;">
+                                    <li><a href="/KulHome/Index" style="font-weight:600;">Ana Sayfa</a></li>
+                                    <li><a href="/KulHome/Hakkimizda" style="font-weight:600;">Hakkımızda</a></li>
+                                    <li><a href="/KulHome/Hizmetlerimiz" style="font-weight:600;">Hizmetlerimiz</a></li>
+                                    <li><a href="/KulHome/Makaleler" style="font-weight:600;">Blog / Makale</a></li>
+                                    <li><a href="/KulHome/Iletisim" style="font-weight:600;">İletişim</a></li>
+                                    <li>
+                                        <button id="theme-btn" class="btn ml-3" style="border: 2px solid var(--text-main); border-radius: 50%; width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                            🌙
+                                        </button>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6 col-6">
+                        <div class="d-flex justify-content-end align-items-center w-100">
+
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <div class="dropdown">
+                                    <a href="#" class="dropdown-toggle d-flex align-items-center" id="profileMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="text-decoration: none;">
+
+                                        @{
+                                            var profilResmi = User.FindFirst("ProfilResmi")?.Value;
+                                        }
+
+                                        @if (!string.IsNullOrEmpty(profilResmi))
+                                        {
+                                            <img src="@profilResmi" alt="Profil" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; margin-right: 10px; border: 2px solid var(--accent);">
+                                        }
+                                        else
+                                        {
+                                            <i class="fa fa-user-circle fa-lg mr-2"></i>
+                                        }
+
+                                        <span class="d-none d-sm-inline" style="font-weight:bold;">@User.Identity.Name</span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="profileMenu">
+                                        <a class="dropdown-item" href="/Profil/Index">Profilim</a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="/Admin/Index" style="color: green !important; font-weight:bold;">Admin Paneli</a>
+                                        }
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" href="/Auth/Logout" style="color: red !important;">Çıkış Yap</a>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <a href="/Auth/Index" class="btn-dynamic-auth">Giriş / Kayıt</a>
+                            }
+                            <div class="mobile_menu d-block d-lg-none ml-2"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    @RenderBody()
+
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <h3 class="mb-3" style="font-weight:800;">HukukSistemi</h3>
+                    <p class="small">Adaletin güvencesi. Profesyonel ve güvenilir hukuki danışmanlık hizmetleri.</p>
+                    <p class="small mb-0">© @DateTime.Now.Year Tüm Hakları Saklıdır.</p>
+                    <div class="d-flex mt-3" style="gap: 15px; font-size: 1.2rem;">
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fa fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="fa fa-instagram"></i></a>
+                        <a href="https://twitter.com/" target="_blank"><i class="fa fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank"><i class="fa fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <h4 class="mb-3" style="font-weight:bold;">Hizmetlerimiz</h4>
+                    <ul class="list-unstyled small" style="line-height: 2;">
+                        <li><a href="/KulHome/Hizmetlerimiz">Aile Hukuku</a></li>
+                        <li><a href="/KulHome/Hizmetlerimiz">Ceza Hukuku</a></li>
+                        <li><a href="/KulHome/Hizmetlerimiz">İş ve Sosyal Güvenlik</a></li>
+                        <li><a href="/KulHome/Hizmetlerimiz">Ticaret Hukuku</a></li>
+                        <li><a href="/KulHome/Hizmetlerimiz">Miras Hukuku</a></li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <h4 class="mb-3" style="font-weight:bold;">Kurumsal</h4>
+                    <ul class="list-unstyled small" style="line-height: 2;">
+                        <li><a href="/KulHome/Hakkimizda">Hakkımızda</a></li>
+                        <li><a href="/KulHome/Hakkimizda">Avukat Kadromuz</a></li>
+                        <li><a href="/KulHome/Makaleler">Blog / Makaleler</a></li>
+                        <li><a href="/KulHome/Iletisim">İletişim</a></li>
+                        <li><a href="/KulHome/SSS">Sıkça Sorulan Sorular</a></li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <h4 class="mb-3" style="font-weight:bold;">Yasal</h4>
+                    <ul class="list-unstyled small" style="line-height: 2;">
+                        <li><a href="/KulHome/Yasal?sayfa=kullanim-kosullari">Kullanım Koşulları</a></li>
+                        <li><a href="/KulHome/Yasal?sayfa=gizlilik-politikasi">Gizlilik Politikası</a></li>
+                        <li><a href="/KulHome/Yasal?sayfa=kvkk">KVKK Metni</a></li>
+                        <li><a href="/KulHome/Yasal?sayfa=cerez-politikasi">Çerez Politikası</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/site/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="~/site/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="~/site/js/popper.min.js"></script>
+    <script src="~/site/js/bootstrap.min.js"></script>
+    <script src="~/site/js/owl.carousel.min.js"></script>
+    <script src="~/site/js/isotope.pkgd.min.js"></script>
+    <script src="~/site/js/ajax-form.js"></script>
+    <script src="~/site/js/waypoints.min.js"></script>
+    <script src="~/site/js/jquery.counterup.min.js"></script>
+    <script src="~/site/js/imagesloaded.pkgd.min.js"></script>
+    <script src="~/site/js/scrollIt.js"></script>
+    <script src="~/site/js/jquery.scrollUp.min.js"></script>
+    <script src="~/site/js/wow.min.js"></script>
+    <script src="~/site/js/nice-select.min.js"></script>
+    <script src="~/site/js/gijgo.min.js"></script>
+    <script src="~/site/js/jquery.slicknav.min.js"></script>
+    <script src="~/site/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/site/js/plugins.js"></script>
+    <script src="~/site/js/contact.js"></script>
+    <script src="~/site/js/jquery.ajaxchimp.min.js"></script>
+    <script src="~/site/js/jquery.form.js"></script>
+    <script src="~/site/js/jquery.validate.min.js"></script>
+    <script src="~/site/js/mail-script.js"></script>
+    <script src="~/site/js/main.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const themeBtn = document.getElementById("theme-btn");
+            const body = document.body;
+
+            // Tema Kontrolü
+            if(localStorage.getItem("theme") === "dark") {
+                body.setAttribute("data-theme", "dark");
+                if(themeBtn) themeBtn.innerHTML = "☀️";
+            } else {
+                if(themeBtn) themeBtn.innerHTML = "🌙";
+            }
+
+            if(themeBtn) {
+                themeBtn.addEventListener("click", () => {
+                    if (body.getAttribute("data-theme") === "dark") {
+                        body.removeAttribute("data-theme");
+                        localStorage.setItem("theme", "light");
+                        themeBtn.innerHTML = "🌙";
+                    } else {
+                        body.setAttribute("data-theme", "dark");
+                        localStorage.setItem("theme", "dark");
+                        themeBtn.innerHTML = "☀️";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

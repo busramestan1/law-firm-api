@@ -1,0 +1,127 @@
+﻿@model List<HukukSitesi.Web.Models.KullaniciViewModel>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .table-avatar {
+        width: 50px;
+        height: 50px;
+        object-fit: cover; /* Resmi ezmeden kutuya sığdırır */
+        border-radius: 50%; /* Yuvarlak yapar */
+        border: 2px solid #dee2e6; /* İnce gri çerçeve */
+    }
+</style>
+
+<div class="content-header">
+    <div class="container-fluid">
+        <h1 class="m-0 text-dark">Kullanıcı Yönetimi</h1>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        @if (TempData["Basari"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="icon fas fa-check"></i> <strong>Başarılı!</strong> @TempData["Basari"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Hata"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="icon fas fa-ban"></i> <strong>Hata!</strong> @TempData["Hata"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="card card-primary card-outline shadow">
+            <div class="card-header">
+                <h3 class="card-title">Kullanıcı Listesi</h3>
+                <div class="card-tools">
+                    <a href="/Kullanici/Ekle" class="btn btn-success btn-sm">
+                        <i class="fas fa-plus"></i> Yeni Kullanıcı Ekle
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-body p-0 table-responsive">
+                <table class="table table-striped table-hover projects">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%">ID</th>
+                            <th style="width: 10%">Profil</th>
+                            <th style="width: 20%">Ad Soyad</th>
+                            <th style="width: 20%">E-Posta</th>
+                            <th>Telefon</th>
+                            <th>Şehir</th>
+                            <th>Rol</th>
+                            <th>Kayıt Tarihi</th>
+                            <th style="width: 15%" class="text-right">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.KullaniciID</td>
+                                <td>
+                                    <ul class="list-inline">
+                                        <li class="list-inline-item">
+                                            @if (!string.IsNullOrEmpty(item.ProfilResimYolu))
+                                            {
+                                                <img alt="Avatar" class="table-avatar" src="@item.ProfilResimYolu">
+                                            }
+                                            else
+                                            {
+                                                <img alt="Avatar" class="table-avatar" src="/site/img/default-user.png">
+                                            }
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td class="font-weight-bold">@item.AdSoyad</td>
+                                <td>@item.Email</td>
+                                <td>@(string.IsNullOrEmpty(item.Telefon) ? "-" : item.Telefon)</td>
+                                <td>@(string.IsNullOrEmpty(item.Sehir) ? "-" : item.Sehir)</td>
+                                <td>
+                                    @if (item.Rol == "Admin")
+                                    {
+                                        <span class="badge badge-danger p-2">Admin</span>
+                                    }
+                                    else if (item.Rol == "Avukat")
+                                    {
+                                        <span class="badge badge-primary p-2">Avukat</span>
+                                    }
+                                    else if (item.Rol == "Editor")
+                                    {
+                                        <span class="badge badge-warning p-2">Editör</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary p-2">Müvekkil</span>
+                                    }
+                                </td>
+                                <td>@item.OlusturmaTarihi.ToString("dd.MM.yyyy")</td>
+                                <td class="project-actions text-right">
+                                    <a class="btn btn-info btn-sm" href="/Kullanici/Guncelle/@item.KullaniciID">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+                                    <a class="btn btn-danger btn-sm" href="/Kullanici/Sil/@item.KullaniciID" onclick="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz? \nBu işlem geri alınamaz!')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

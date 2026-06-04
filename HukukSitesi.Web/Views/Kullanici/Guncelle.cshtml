@@ -1,0 +1,144 @@
+﻿@model HukukSitesi.Web.Models.KullaniciViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    // Şehir listesi tanımı
+    string[] sehirler = { "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak" };
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">Kullanıcı Düzenle</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-warning shadow">
+            <div class="card-header">
+                <h3 class="card-title">@Model.AdSoyad - Profil Bilgileri</h3>
+            </div>
+            
+            <form action="/Kullanici/Guncelle" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="KullaniciID" value="@Model.KullaniciID" />
+                <input type="hidden" name="OlusturmaTarihi" value="@Model.OlusturmaTarihi" />
+                <input type="hidden" name="ProfilResimYolu" value="@Model.ProfilResimYolu" />
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label><i class="fas fa-user mr-1"></i> Ad Soyad</label>
+                                <input type="text" class="form-control" name="AdSoyad" value="@Model.AdSoyad" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope mr-1"></i> Email</label>
+                                <input type="email" class="form-control" name="Email" value="@Model.Email" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-phone mr-1"></i> Telefon Numarası</label>
+                                        <input type="text" class="form-control" id="Telefon" name="Telefon" value="@Model.Telefon" 
+                                               placeholder="05xxxxxxxxx" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-map-marker-alt mr-1"></i> Şehir</label>
+                                        <select class="form-control select2" name="Sehir">
+                                            <option value="">Şehir Seçiniz</option>
+                                            @foreach (var il in sehirler)
+                                            {
+                                                if (Model.Sehir == il)
+                                                {
+                                                    <option value="@il" selected>@il</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@il">@il</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-user-tag mr-1"></i> Rol</label>
+                                        <select class="form-control" name="Rol">
+                                            <option value="User" @@(Model.Rol == "User" ? "selected" : "")>Kullanıcı (Müvekkil)</option>
+                                            <option value="Admin" @@(Model.Rol == "Admin" ? "selected" : "")>Yönetici (Admin)</option>
+                                            <option value="Editor" @@(Model.Rol == "Editor" ? "selected" : "")>Editör</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-lock mr-1"></i> Şifre Güncelleme</label>
+                                        <input type="password" class="form-control" name="SifreHash" placeholder="Değiştirmek istemiyorsanız boş bırakın">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 text-center">
+                            <label>Profil Fotoğrafı</label>
+                            <div class="mt-2 mb-3">
+                                @if (!string.IsNullOrEmpty(Model.ProfilResimYolu))
+                                {
+                                    <img src="@Model.ProfilResimYolu" id="previewImg" class="img-circle elevation-2" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #ffc107;">
+                                }
+                                else
+                                {
+                                    <img src="/site/img/default-user.png" id="previewImg" class="img-circle elevation-2" style="width: 150px; height: 150px; object-fit: cover;">
+                                }
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="ProfilResimDosyasi" name="ProfilResimDosyasi" accept="image/*" onchange="previewFile()">
+                                        <label class="custom-file-label" for="ProfilResimDosyasi">Dosya Seç</label>
+                                    </div>
+                                </div>
+                                <small class="text-muted">Yeni bir resim seçerek güncelleyebilirsiniz.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light">
+                    <button type="submit" class="btn btn-warning font-weight-bold px-4">
+                        <i class="fas fa-save mr-1"></i> Değişiklikleri Kaydet
+                    </button>
+                    <a href="/Kullanici/Index" class="btn btn-secondary float-right">
+                        <i class="fas fa-times mr-1"></i> İptal
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    function previewFile() {
+        const preview = document.querySelector('#previewImg');
+        const file = document.querySelector('#ProfilResimDosyasi').files[0];
+        const reader = new FileReader();
+
+        reader.addEventListener("load", function () {
+            preview.src = reader.result;
+        }, false);
+
+        if (file) {
+            reader.readAsDataURL(file);
+        }
+    }
+</script>

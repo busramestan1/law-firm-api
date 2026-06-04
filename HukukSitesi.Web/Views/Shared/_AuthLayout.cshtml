@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş / Kayıt - HukukSistemi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* =========================================
+                   AUTH TEMA MOTORU (SİYAH & BEYAZ)
+                   ========================================= */
+
+        /* 1. LIGHT MODE -> SİMSİYAH YAZI */
+        :root {
+            --bg-grad: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            --text-main: #000000 !important; /* NET SİYAH */
+
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: #000000;
+            --input-bg: #ffffff;
+            --input-border: #000000;
+            --input-text: #000000;
+            --accent: #d4af37;
+        }
+
+        /* 2. DARK MODE -> BEMBEYAZ YAZI */
+        [data-theme="dark"] {
+            --bg-grad: linear-gradient(135deg, #000000 0%, #111111 100%);
+            --text-main: #ffffff !important; /* NET BEYAZ */
+
+            --card-bg: rgba(20, 20, 20, 0.9);
+            --card-border: #ffffff;
+            --input-bg: #000000;
+            --input-border: #ffffff;
+            --input-text: #ffffff;
+            --accent: #f1b317;
+        }
+
+        /* =========================================
+                   UYGULAMA
+                   ========================================= */
+        body {
+            background-image: var(--bg-grad) !important;
+            color: var(--text-main) !important;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            background-size: cover;
+        }
+
+        /* TÜM YAZILARI ZORLA DEĞİŞTİR */
+        h1, h2, h3, h4, h5, h6, p, label, span, div, a, input, button {
+            color: var(--text-main) !important;
+        }
+
+        /* KART TASARIMI */
+        .glass-card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        /* INPUT KUTULARI */
+        .glass-input {
+            background-color: var(--input-bg) !important;
+            border: 1px solid var(--input-border) !important;
+            color: var(--input-text) !important;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+            .glass-input::placeholder {
+                color: var(--text-main);
+                opacity: 0.5;
+            }
+
+        /* TEMA BUTONU */
+        #auth-theme-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--text-main);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="absolute top-6 left-6 z-50">
+        <a href="/KulHome/Index" class="flex items-center gap-2 font-bold no-underline text-lg">
+            <i class="fa fa-arrow-left"></i> Ana Sayfa
+        </a>
+    </div>
+
+    <button id="auth-theme-btn" class="absolute top-6 right-6 z-50 p-2 rounded-full w-10 h-10 flex items-center justify-center font-bold">
+        🌙
+    </button>
+
+    <div class="flex-grow flex items-center justify-center p-4 w-full">
+        @RenderBody()
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const authBtn = document.getElementById("auth-theme-btn");
+            const body = document.body;
+
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                body.setAttribute("data-theme", "dark");
+                authBtn.innerHTML = "☀️";
+            } else {
+                body.removeAttribute("data-theme");
+                authBtn.innerHTML = "🌙";
+            }
+
+            authBtn.addEventListener("click", () => {
+                if (body.hasAttribute("data-theme")) {
+                    body.removeAttribute("data-theme");
+                    localStorage.setItem("theme", "light");
+                    authBtn.innerHTML = "🌙";
+                } else {
+                    body.setAttribute("data-theme", "dark");
+                    localStorage.setItem("theme", "dark");
+                    authBtn.innerHTML = "☀️";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
